@@ -31,7 +31,7 @@ function export_nc_ep(s::PostProcessSetting; basedir=".", force=false)
     phases = [0, 90, 180, 270]
     epl = [getEPlist(s.casename, s.twist, p) for p in phases]
     if any(length.(epl) .< s.nt) && !force
-        @warn "Not enough EP files!"
+        @warn "Not enough EP files! (Found $(length.(epl)), required $(s.nt))"
         return
     end
     if isfile(fname)
