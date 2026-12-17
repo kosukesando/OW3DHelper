@@ -121,7 +121,8 @@ function calc_k_omega_a(oi)
         else
             dirg_twist = dirg
         end
-        dirg_twist = dirg_twist .+ oi.mwd
+        # wrap to [-180, 180] so that components close to the mean direction across the ±180° branch cut are kept
+        dirg_twist = rem.(dirg_twist .+ oi.mwd, 360, RoundNearest)
         if oi.spreading_type == "W"
             Sdir = exp.(-0.5 * (dirg_twist .^ 2) ./ (oi.spreading_param^2)) # A wrapped normal spreading function with parameter sigma
         end

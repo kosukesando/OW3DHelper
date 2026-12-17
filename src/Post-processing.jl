@@ -291,7 +291,7 @@ function calc_zs(eta, nz, depth)
 end
 
 function calc_phase_correction(nx, ny, dx, dy, kmaxx, kmaxy, eta1, t)
-    c = fft(fftshift(eta1[t, :, :]))
+    c = fft(ifftshift(eta1[t, :, :]))
     cs = fftshift(c) * 2 / (nx * ny)
     x = fftshift(fftfreq(nx, 1 / dx)) * 2 * pi
     y = fftshift(fftfreq(ny, 1 / dy)) * 2 * pi
