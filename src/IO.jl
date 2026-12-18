@@ -109,6 +109,7 @@ function open_EP(fpath)
     Y = Array{Float64}(undef, Nx * Ny)
     read!(io, X)
     read!(io, Y)
+    skip(io, sizeof(Int32) * 2) # end marker of the X, Y record and start marker of the E, P record
     E = Array{Float64}(undef, Nx * Ny)
     P = Array{Float64}(undef, Nx * Ny)
     read!(io, E)
